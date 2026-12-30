@@ -1,428 +1,623 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth overflow-x-hidden">
+<html lang="en" class="scroll-smooth overflow-x-hidden ob-dark">
 
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link rel="stylesheet" href="./public/style.css">
+  <link rel="stylesheet" href="./public/omnibase-dark.css?v=49">
+  <script>
+    (() => {
+      try {
+        const saved = localStorage.getItem('ob-theme');
+        if (saved === 'light') {
+          document.documentElement.classList.remove('ob-dark');
+          document.documentElement.classList.add('ob-light');
+        }
+      } catch {}
+    })();
+  </script>
   <link rel="shortcut icon" href="./public/favicon.ico" type="image/x-icon">
-  <title>Omnibase - Unified Backend as a Service | DOTIX Technologies</title>
-  <meta name="description" content="Omnibase is a comprehensive Backend as a Service (BaaS) platform offering database, authentication, file storage, payouts, notifications and admin dashboard for self-contained applications.">
+  <title>Omnibase - Internal Unified Backend | DOTIX Technologies</title>
+  <meta name="description" content="Omnibase is DOTIX Technologies' proprietary internal Backend as a Service platform powering database, authentication, file storage, payouts, notifications, and admin operations for self-contained DOTIX applications.">
   <meta name="keywords" content="Backend as a Service, BaaS, Database, Authentication, File Storage, Admin Dashboard, payouts, notifications, DOTIX Technologies">
 
   <meta name="author" content="DOTIX Technologies Private Limited">
 
-  <meta name="theme-color" content="#ffffff" />
+  <meta name="theme-color" content="#16171a" />
   <meta name="robots" content="index, follow">
 
   <!-- Open Graph / Facebook -->
-  <meta property="og:title" content="Omnibase - Unified Backend as a Service">
-  <meta property="og:description" content="Complete backend solution with database, authentication, file storage, and admin dashboard for modern applications.">
+  <meta property="og:title" content="Omnibase - Internal Unified Backend | DOTIX Technologies">
+  <meta property="og:description" content="Proprietary internal backend infrastructure engineered and operated by DOTIX Technologies Private Limited.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://omnibase.in">
   <meta property="og:image" content="https://omnibase.in/public/og-image.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
-  <meta property="og:site_name" content="RewardHub" />
+  <meta property="og:site_name" content="Omnibase" />
 
   <!-- Twitter -->
   <meta property="twitter:card" content="summary_large_image" />
   <meta property="twitter:url" content="https://omnibase.in" />
-  <meta property="twitter:title" content="Omnibase - Unified Backend as a Service" />
-  <meta property="twitter:description" content="Complete backend solution with database, authentication, file storage, and admin dashboard for modern applications." />
+  <meta property="twitter:title" content="Omnibase - Internal Unified Backend | DOTIX Technologies" />
+  <meta property="twitter:description" content="Proprietary internal backend infrastructure engineered and operated by DOTIX Technologies Private Limited." />
   <meta property="twitter:image" content="https://omnibase.in/public/og-image.png" />
-
 
   <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="https://use.hugeicons.com/font/icons.css" />
-
 </head>
 
-<body class="bg-white text-primary font-inter antialiased w-full h-full overflow-x-hidden">
+<body class="antialiased w-full h-full overflow-x-hidden">
   <!-- Navigation -->
-  <header class="w-full fixed top-0 left-0 bg-white/80 backdrop-blur-md z-50 border-b border-zinc-900/10">
+  <header class="ob-header">
     <nav>
       <div class="container">
-        <div class="flex justify-between items-center h-16">
-          <div class="flex items-center">
-            <a href="/" class="flex-shrink-0 flex items-center gap-x-1">
-              <img src="./public/images/logo.svg" alt="logo icon" class="w-5 sm:w-6 shrink-0">
-              <p class="text-xl sm:text-2xl text-primary"><span class="font-bold">Omni</span>Base</p>
+        <div class="ob-nav-bar">
+          <div class="ob-nav-brand">
+            <a href="/" class="flex-shrink-0 inline-flex items-center gap-x-2">
+              <img src="./public/images/logo.svg" alt="logo icon" class="w-5 sm:w-6 shrink-0 ob-logo-img">
+              <p class="ob-brand-wordmark"><strong>Omni</strong>Base</p>
             </a>
           </div>
-          <div class="hidden md:block">
-            <div class="ml-10 flex items-baseline space-x-8 text-sm">
-              <a href="/#features" class="nav_link">Features</a>
-              <a href="/#about" class="nav_link">About</a>
-              <a href="/contact-us" class="nav_link">Contact Us</a>
-              <a href="https://dotix.io/?ref=omnibase" target="_blank" class="bg-accent text-white px-4 py-2 rounded-full hover:bg-zinc-700 transition-colors duration-200">DOTIX Technologies</a>
+
+          <div class="ob-nav-center">
+            <a href="/#features" class="ob-nav-link">Platform</a>
+            <a href="/#use-cases" class="ob-nav-link">Workloads</a>
+            <a href="/#workflow" class="ob-nav-link">Workflow</a>
+            <a href="/#architecture" class="ob-nav-link">Architecture</a>
+            <a href="/#faq" class="ob-nav-link">FAQ</a>
+          </div>
+
+          <div class="ob-nav-right">
+            <div class="ob-header-actions ob-desktop-actions">
+                <button type="button" id="ob-theme-toggle" class="ob-theme-toggle" data-ob-theme-toggle aria-label="Switch color theme" title="Toggle light/dark theme">
+                  <svg class="ob-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="12" cy="12" r="4"></circle>
+                    <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+                  </svg>
+                  <svg class="ob-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+                  </svg>
+                </button>
+              <a href="/contact-us" class="ob-btn-dark ob-btn-dark-sm">Contact Us</a>
+              <a href="https://dotix.io/?ref=omnibase" target="_blank" class="ob-btn-emerald ob-btn-emerald-sm">DOTIX Technologies</a>
             </div>
+
+          <div class="ob-mobile-controls">
+            <button type="button" class="ob-theme-toggle" data-ob-theme-toggle aria-label="Switch color theme" title="Toggle light/dark theme">
+              <svg class="ob-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="4"></circle>
+                <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+              </svg>
+              <svg class="ob-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+              </svg>
+            </button>
+            <button type="button" id="ob-mobile-menu-btn" class="ob-menu-btn" aria-label="Open navigation menu" aria-expanded="false" aria-controls="ob-mobile-drawer">
+              <svg class="ob-menu-icon-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true">
+                <path d="M4 7h16M4 12h16M4 17h16"></path>
+              </svg>
+              <svg class="ob-menu-icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true">
+                <path d="M6 6l12 12M18 6l-12 12"></path>
+              </svg>
+            </button>
+          </div>
           </div>
         </div>
       </div>
     </nav>
+    <div id="ob-mobile-drawer" class="ob-mobile-drawer">
+      <div class="container">
+        <div class="ob-mobile-nav-links">
+          <a href="/#features" class="ob-mobile-nav-link">Platform</a>
+          <a href="/#use-cases" class="ob-mobile-nav-link">Workloads</a>
+          <a href="/#workflow" class="ob-mobile-nav-link">Workflow</a>
+          <a href="/#architecture" class="ob-mobile-nav-link">Architecture</a>
+          <a href="/#faq" class="ob-mobile-nav-link">FAQ</a>
+        </div>
+        <div class="ob-mobile-nav-actions">
+          <a href="/contact-us" class="ob-btn-dark ob-btn-dark-sm">Contact Us</a>
+          <a href="https://dotix.io/?ref=omnibase" target="_blank" class="ob-btn-emerald ob-btn-emerald-sm">DOTIX Technologies</a>
+        </div>
+      </div>
+    </div>
   </header>
 
-  <!-- Hero Section -->
-  <section class="bg-gradient-to-b from-white to-light-gray pt-32 pb-16 lg:pt-44 lg:pb-24 relative">
-    <div class="absolute top-0 right-0 -translate-y-[40%] translate-x-1/2 size-[40vw] border border-zinc-200 rounded-full flex items-center justify-center shrink-0 pointer-events-none">
-      <div class="size-[35vw] border border-zinc-200 rounded-full flex items-center justify-center shrink-0">
-        <div class="size-[30vw] border border-zinc-200 rounded-full flex items-center justify-center shrink-0">
-          <div class="size-[25vw] border border-zinc-200 rounded-full flex items-center justify-center shrink-0">
-            <div class="size-[20vw] border border-zinc-200 rounded-full flex items-center justify-center shrink-0">
-              <div class="size-[15vw] border border-zinc-200 rounded-full flex items-center justify-center shrink-0">
-                <div class="size-[10vw] border border-zinc-200 rounded-full flex items-center justify-center shrink-0">
-                  <div class="size-[5vw] border border-zinc-200 rounded-full flex items-center justify-center shrink-0">
-                    <div class="size-[1vw] border border-zinc-200 rounded-full flex items-center justify-center shrink-0">
-
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-    <div class="container relative">
-      <div class="text-center fade-in">
-        <h1 class="text-4xl lg:text-6xl font-bold text-primary mb-6 leading-tight">
-          Unified Backend<br>
-          <span class="text-secondary">as a Service</span>
+  <!-- Hero + Tech Stack + Open Core Capabilities -->
+  <section class="ob-hero-bg relative overflow-hidden">
+    <canvas class="ob-dot-matrix" aria-hidden="true"></canvas>
+    <div class="container relative" style="z-index:2;">
+      <div class="ob-hero-inner">
+        <h1 class="ob-hero-title">
+          <span class="ob-hero-line-1">Unified Backend</span><br>
+          <span class="ob-hero-line-2">as a Service</span>
         </h1>
-        <p class="lg:text-lg text-secondary max-w-3xl mx-auto leading-relaxed">
-          Complete backend solution with database, authentication, file storage, and admin dashboard for self-contained applications.
+        <p class="ob-hero-subtitle">
+          DOTIX Technologies' internal unified backend powering our self-contained applications with
+          <span class="ob-sub-topic is-active" data-topic="database">Database</span>,
+          <span class="ob-sub-topic" data-topic="auth">Authentication</span>,
+          <span class="ob-sub-topic" data-topic="storage">File Storage</span>,
+          <span class="ob-sub-topic" data-topic="payouts">Payouts</span>,
+          <span class="ob-sub-topic" data-topic="notifications">Notifications</span>,
+          and a real-time <span class="ob-sub-topic" data-topic="dashboard">Admin Dashboard</span>.
         </p>
-        <div class="flex flex-col sm:flex-row justify-center items-center gap-4 my-12">
-          <a href="/#features" class="bg-accent inline-flex text-white px-8 py-4 rounded-full text-base font-semibold hover:bg-zinc-700 transition-all duration-200 transform hover:scale-105 shadow-lg">
-            Explore Features
+
+        <div class="ob-hero-ctas">
+          <a href="/#features" class="ob-btn-emerald ob-btn-emerald-lg">
+            Explore Architecture
+          </a>
+          <a href="/contact-us" class="ob-btn-dark ob-btn-dark-lg">
+            Contact DOTIX
           </a>
         </div>
+      </div>
 
-        <!-- Hero Visual -->
-        <div class="relative max-w-max mx-auto">
-          <div class="rounded-3xl lg:rounded-full p-5 border border-gray-100 bg-white">
-            <div class="grid sm:grid-cols-2 lg:flex items-center justify-center gap-4">
+      <!-- Luminous Architectural Horizon -->
+      <div class="ob-horizon-wrap" aria-hidden="true">
+        <div class="ob-horizon-arc"></div>
+      </div>
 
-              <div class="h-10 px-6 rounded-full flex items-center justify-start bg-green-400/5 border border-green-500/10 gap-x-3 shrink-0">
-                <i class="hgi hgi-stroke hgi-database-02 text-green-600 text-xl"></i>
-                <h3 class="font-semibold text-sm">Database</h3>
-              </div>
-
-              <div class="h-10 px-6 rounded-full flex items-center justify-start bg-blue-100/40 border border-blue-600/10 gap-x-3 shrink-0">
-                <i class="hgi hgi-stroke hgi-blocked text-blue-600 text-xl"></i>
-                <h3 class="font-semibold text-sm">Authentication</h3>
-              </div>
-
-              <div class="h-10 px-6 rounded-full flex items-center justify-start bg-purple-100/40 border border-purple-600/10 gap-x-3 shrink-0">
-                <i class="hgi hgi-stroke hgi-folder-file-storage text-purple-600 text-xl"></i>
-                <h3 class="font-semibold text-sm">File Storage</h3>
-              </div>
-
-              <div class="h-10 px-6 rounded-full flex items-center justify-start bg-orange-100/40 border border-orange-600/10 gap-x-3 shrink-0">
-                <i class="hgi hgi-stroke hgi-dashboard-square-02 text-orange-600 text-xl"></i>
-                <h3 class="font-semibold text-sm">Admin Dashboard</h3>
-              </div>
-
-            </div>
+      <!-- Full-Color Tech Stack Strip -->
+      <div id="tech-stack" class="ob-stack-section">
+        <div class="ob-marquee-wrap">
+          <div class="ob-marquee-track">
+            <div class="ob-marquee-item"><img src="./public/images/android.svg" alt="Android"><span>Android</span></div>
+            <div class="ob-marquee-item"><img src="./public/images/dart.svg" alt="Dart"><span>Dart</span></div>
+            <div class="ob-marquee-item"><img src="./public/images/express.svg" alt="Express"><span>Express</span></div>
+            <div class="ob-marquee-item"><img src="./public/images/firebase.svg" alt="Firebase"><span>Firebase</span></div>
+            <div class="ob-marquee-item"><img src="./public/images/flutter.svg" alt="Flutter"><span>Flutter</span></div>
+            <div class="ob-marquee-item"><img src="./public/images/go.svg" alt="Go"><span>Go</span></div>
+            <div class="ob-marquee-item"><img src="./public/images/javascript.svg" alt="JavaScript"><span>JavaScript</span></div>
+            <div class="ob-marquee-item"><img src="./public/images/kotlin.svg" alt="Kotlin"><span>Kotlin</span></div>
+            <div class="ob-marquee-item"><img src="./public/images/mysql.svg" alt="MySQL"><span>MySQL</span></div>
+            <div class="ob-marquee-item"><img src="./public/images/nginx.svg" alt="Nginx"><span>Nginx</span></div>
+            <div class="ob-marquee-item"><img src="./public/images/node.svg" alt="Node.js"><span>Node.js</span></div>
+            <div class="ob-marquee-item"><img src="./public/images/php.svg" alt="PHP"><span>PHP</span></div>
+            <div class="ob-marquee-item"><img src="./public/images/react.svg" alt="React"><span>React</span></div>
+            <div class="ob-marquee-item" aria-hidden="true"><img src="./public/images/android.svg" alt=""><span>Android</span></div>
+            <div class="ob-marquee-item" aria-hidden="true"><img src="./public/images/dart.svg" alt=""><span>Dart</span></div>
+            <div class="ob-marquee-item" aria-hidden="true"><img src="./public/images/express.svg" alt=""><span>Express</span></div>
+            <div class="ob-marquee-item" aria-hidden="true"><img src="./public/images/firebase.svg" alt=""><span>Firebase</span></div>
+            <div class="ob-marquee-item" aria-hidden="true"><img src="./public/images/flutter.svg" alt=""><span>Flutter</span></div>
+            <div class="ob-marquee-item" aria-hidden="true"><img src="./public/images/go.svg" alt=""><span>Go</span></div>
+            <div class="ob-marquee-item" aria-hidden="true"><img src="./public/images/javascript.svg" alt=""><span>JavaScript</span></div>
+            <div class="ob-marquee-item" aria-hidden="true"><img src="./public/images/kotlin.svg" alt=""><span>Kotlin</span></div>
+            <div class="ob-marquee-item" aria-hidden="true"><img src="./public/images/mysql.svg" alt=""><span>MySQL</span></div>
+            <div class="ob-marquee-item" aria-hidden="true"><img src="./public/images/nginx.svg" alt=""><span>Nginx</span></div>
+            <div class="ob-marquee-item" aria-hidden="true"><img src="./public/images/node.svg" alt=""><span>Node.js</span></div>
+            <div class="ob-marquee-item" aria-hidden="true"><img src="./public/images/php.svg" alt=""><span>PHP</span></div>
+            <div class="ob-marquee-item" aria-hidden="true"><img src="./public/images/react.svg" alt=""><span>React</span></div>
           </div>
         </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Tech Stack Section -->
-  <section id="tech-stack" class="py-20 relative">
-
-    <div class="absolute top-0 left-0 -translate-y-1/2 -translate-x-1/2 size-[40vw] border border-zinc-200 rounded-full flex items-center justify-center shrink-0 pointer-events-none">
-      <div class="size-[35vw] border border-zinc-200 rounded-full flex items-center justify-center shrink-0">
-        <div class="size-[30vw] border border-zinc-200 rounded-full flex items-center justify-center shrink-0">
-          <div class="size-[25vw] border border-zinc-200 rounded-full flex items-center justify-center shrink-0">
-            <div class="size-[20vw] border border-zinc-200 rounded-full flex items-center justify-center shrink-0">
-              <div class="size-[15vw] border border-zinc-200 rounded-full flex items-center justify-center shrink-0">
-                <div class="size-[10vw] border border-zinc-200 rounded-full flex items-center justify-center shrink-0">
-                  <div class="size-[5vw] border border-zinc-200 rounded-full flex items-center justify-center shrink-0">
-                    <div class="size-[1vw] border border-zinc-200 rounded-full flex items-center justify-center shrink-0">
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-
-
-
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="text-center mb-16">
-        <h2 class="heading mb-4">Built with Modern Technology</h2>
-        <p class="sm:text-lg text-secondary max-w-2xl mx-auto">
-          Omnibase supports a wide range of technologies, ensuring seamless integration with your existing stack.
+        <p class="ob-stack-caption">
+          Built for internal use across DOTIX Technologies' applications and services
         </p>
       </div>
 
-      <div class="flex flex-wrap justify-center items-center gap-6 lg:gap-8 max-w-3xl mx-auto w-full">
-
-        <div class="group tech_card">
-          <img src="./public/images/android.svg" alt="android" title="android" class="tech_card__img">
-        </div>
-        <div class="group tech_card">
-          <img src="./public/images/dart.svg" alt="dart" title="dart" class="tech_card__img">
-        </div>
-        <div class="group tech_card">
-          <img src="./public/images/express.svg" alt="express" title="express" class="tech_card__img">
-        </div>
-        <div class="group tech_card">
-          <img src="./public/images/firebase.svg" alt="firebase" title="firebase" class="tech_card__img">
-        </div>
-        <div class="group tech_card">
-          <img src="./public/images/flutter.svg" alt="flutter" title="flutter" class="tech_card__img">
-        </div>
-        <div class="group tech_card">
-          <img src="./public/images/go.svg" alt="go" title="go" class="tech_card__img">
-        </div>
-        <div class="group tech_card">
-          <img src="./public/images/javascript.svg" alt="javascript" title="javascript" class="tech_card__img">
-        </div>
-        <div class="group tech_card">
-          <img src="./public/images/kotlin.svg" alt="kotlin" title="kotlin" class="tech_card__img">
-        </div>
-        <div class="group tech_card">
-          <img src="./public/images/mysql.svg" alt="mysql" title="mysql" class="tech_card__img">
-        </div>
-        <div class="group tech_card">
-          <img src="./public/images/nginx.svg" alt="nginx" title="nginx" class="tech_card__img">
-        </div>
-        <div class="group tech_card">
-          <img src="./public/images/node.svg" alt="node" title="node" class="tech_card__img">
-        </div>
-        <div class="group tech_card">
-          <img src="./public/images/php.svg" alt="php" title="php" class="tech_card__img">
-        </div>
-        <div class="group tech_card">
-          <img src="./public/images/react.svg" alt="react" title="react" class="tech_card__img">
-        </div>
-
-
-
-      </div>
-    </div>
-  </section>
-
-  <!-- Features Section -->
-  <section id="features" class="pb-16 sm:py-20 relative">
-
-
-    <div class="container">
-      <div class="text-center mb-16">
-        <h2 class="heading mb-4">Everything You Need</h2>
-        <p class="sm:text-lg text-secondary max-w-2xl mx-auto">
-          Build powerful applications with our comprehensive backend services designed for self-contained deployments.
-        </p>
-      </div>
-
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 max-w-4xl mx-auto gap-8">
-
-        <div class="rounded-xl p-6 border border-gray-100 card-hover bg-gradient-to-b from-white via-white to-green-100/50">
-          <div class="size-14 bg-green-100 rounded-xl mb-6 flex items-center justify-center">
-            <i class="hgi hgi-stroke hgi-database-02 text-green-600 text-3xl"></i>
-          </div>
-          <h3 class="text-xl font-semibold text-primary mb-3">Database</h3>
-          <p class="text-secondary leading-relaxed">
-            Lightning-fast data synchronization across all your applications with automatic conflict resolution and offline support.
+      <!-- Section 1: Open Editorial Capabilities Index (Zero Boxes) -->
+      <div id="features" class="ob-arch-wrap">
+        <div class="ob-section-head ob-cap-head">
+          <span class="ob-about-eyebrow">Core Platform</span>
+          <h2 class="ob-section-title">Six engines, one <em>unified</em> runtime</h2>
+          <p class="ob-cap-intro">
+            Every core backend capability DOTIX applications rely on—running natively inside a single self-contained deployment without external service sprawl.
           </p>
         </div>
 
-        <div class="rounded-xl p-6 border border-gray-100 card-hover bg-gradient-to-b from-white via-white to-blue-100/50">
-          <div class="size-14 bg-blue-100 rounded-xl mb-6 flex items-center justify-center">
-            <i class="hgi hgi-stroke hgi-blocked text-blue-600 text-3xl"></i>
-          </div>
-          <h3 class="text-xl font-semibold text-primary mb-3">Authentication</h3>
-          <p class="text-secondary leading-relaxed">
-            Secure user authentication with support for multiple providers, role-based access control, and session management.
-          </p>
-        </div>
-
-        <div class="rounded-xl p-6 border border-gray-100 card-hover bg-gradient-to-b from-white via-white to-purple-100/50">
-          <div class="size-14 bg-purple-100 rounded-xl mb-6 flex items-center justify-center">
-            <i class="hgi hgi-stroke hgi-folder-file-storage text-purple-600 text-3xl"></i>
-          </div>
-          <h3 class="text-xl font-semibold text-primary mb-3">File Storage</h3>
-          <p class="text-secondary leading-relaxed">
-            Scalable file storage solution with automatic optimization, CDN distribution, and intelligent caching mechanisms.
-          </p>
-        </div>
-
-        <div class="rounded-xl p-6 border border-gray-100 card-hover bg-gradient-to-b from-white via-white to-fuchsia-100/50">
-          <div class="size-14 bg-fuchsia-100 rounded-xl mb-6 flex items-center justify-center">
-            <i class="hgi hgi-stroke hgi-dashboard-square-02 text-fuchsia-600 text-3xl"></i>
-          </div>
-          <h3 class="text-xl font-semibold text-primary mb-3">Admin Dashboard</h3>
-          <p class="text-secondary leading-relaxed">
-            Intuitive admin interface for managing data, users, files, and monitoring application performance in real-time.
-          </p>
-        </div>
-
-        <div class="rounded-xl p-6 border border-gray-100 card-hover bg-gradient-to-b from-white via-white to-yellow-100/50">
-          <div class="size-14 bg-yellow-100 rounded-xl mb-6 flex items-center justify-center">
-            <i class="hgi hgi-stroke hgi-save-money-dollar text-yellow-600 text-3xl"></i>
-          </div>
-          <h3 class="text-xl font-semibold text-primary mb-3">Payouts</h3>
-          <p class="text-secondary leading-relaxed">
-            Seamless payout system to reward users instantly with secure transactions and detailed payment history tracking.
-          </p>
-        </div>
-
-        <div class="rounded-xl p-6 border border-gray-100 card-hover bg-gradient-to-b from-white via-white to-red-100/50">
-          <div class="size-14 bg-red-100 rounded-xl mb-6 flex items-center justify-center">
-            <i class="hgi hgi-stroke hgi-notification-01 text-red-600 text-3xl"></i>
-          </div>
-          <h3 class="text-xl font-semibold text-primary mb-3">Notifications</h3>
-          <p class="text-secondary leading-relaxed">
-            Real-time notifications to keep users updated on important activities, alerts, and personalized messages.
-          </p>
-        </div>
-
-
-      </div>
-    </div>
-  </section>
-
-
-  <!-- About Section -->
-  <section id="about" class="pb-16 sm:py-20 bg-white">
-    <div class="container">
-      <div class="lg:grid lg:grid-cols-2 lg:gap-16 items-center">
-        <div>
-          <h2 class="heading mb-6">Self-Contained Backend Solutions</h2>
-          <p class="sm:text-lg text-secondary mb-6 leading-relaxed">
-            Omnibase is engineered specifically for applications that need to run on single servers while maintaining the power and flexibility of distributed systems.
-          </p>
-          <div class="space-y-4">
-            <div class="flex items-start">
-              <svg class="w-6 h-6 text-green-500 mt-1 mr-3 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
-              </svg>
-              <div>
-                <h3 class="font-semibold text-primary">Enterprise-Grade Security</h3>
-                <p class="text-secondary">Built with security-first principles and comprehensive access controls.</p>
-              </div>
+        <div class="ob-cap-list">
+          <div class="ob-cap-row is-highlighted" data-ob-cell="database">
+            <div class="ob-cap-name">
+              <i class="hgi hgi-stroke hgi-database-02"></i>
+              <span>Database</span>
             </div>
-            <div class="flex items-start">
-              <svg class="w-6 h-6 text-green-500 mt-1 mr-3 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
-              </svg>
-              <div>
-                <h3 class="font-semibold text-primary">Optimized Performance</h3>
-                <p class="text-secondary">Fine-tuned for single-server deployments with maximum efficiency.</p>
-              </div>
-            </div>
-            <div class="flex items-start">
-              <svg class="w-6 h-6 text-green-500 mt-1 mr-3 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
-              </svg>
-              <div>
-                <h3 class="font-semibold text-primary">Developer Experience</h3>
-                <p class="text-secondary">Intuitive APIs and comprehensive documentation for rapid development.</p>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div class="mt-12 lg:mt-0">
-          <div class="bg-gradient-to-br from-light-gray to-white rounded-2xl p-6 sm:p-12 pb-32 shadow-xl shadow-black/5 border border-zinc-100 relative overflow-hidden">
-
-            <div class="absolute bottom-0 right-0 translate-y-1/2 translate-x-[30%] size-[400px] border border-zinc-200 rounded-full flex items-center justify-center shrink-0 pointer-events-none">
-              <div class="size-[330px] border border-zinc-200 rounded-full flex items-center justify-center shrink-0">
-                <div class="size-[260px] border border-zinc-200 rounded-full flex items-center justify-center shrink-0">
-                  <div class="size-[190px] border border-zinc-200 rounded-full flex items-center justify-center shrink-0">
-                    <div class="size-[120px] border border-zinc-200 rounded-full flex items-center justify-center shrink-0">
-                      <div class="size-[50px] border border-zinc-200 rounded-full flex items-center justify-center shrink-0">
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-
-            <h3 class="text-2xl font-bold text-primary mb-6">Powered by DOTIX Technologies</h3>
-            <p class="text-secondary mb-6">
-              Omnibase is exclusively developed and maintained by DOTIX Technologies Private Limited, ensuring enterprise-level reliability and continuous innovation.
+            <p class="ob-cap-desc">
+              Real-time data synchronization across DOTIX applications with automatic conflict resolution and offline support.
             </p>
-            <a href="https://dotix.io/?ref=omnibase" target="_blank" class="inline-flex items-center gap-x-2 text-accent hover:text-zinc-950 transition-colors duration-200 font-semibold ">
-              <span class="hover:underline hover:underline-offset-2">Visit DOTIX Technologies</span>
-              <i class="hgi hgi-stroke hgi-link-square-02"></i>
-            </a>
+            <div class="ob-cap-meta">Offline sync · Conflict resolution</div>
+          </div>
+
+          <div class="ob-cap-row" data-ob-cell="auth">
+            <div class="ob-cap-name">
+              <i class="hgi hgi-stroke hgi-blocked"></i>
+              <span>Authentication</span>
+            </div>
+            <p class="ob-cap-desc">
+              Internal user authentication across DOTIX apps with multiple providers, role-based access control, and passkeys.
+            </p>
+            <div class="ob-cap-meta">Multi-provider · RBAC · Passkeys</div>
+          </div>
+
+          <div class="ob-cap-row" data-ob-cell="storage">
+            <div class="ob-cap-name">
+              <i class="hgi hgi-stroke hgi-folder-file-storage"></i>
+              <span>File Storage</span>
+            </div>
+            <p class="ob-cap-desc">
+              Internal file storage with automatic media optimization, CDN distribution, and smart caching for DOTIX assets.
+            </p>
+            <div class="ob-cap-meta">Media optimization · Edge caching</div>
+          </div>
+
+          <div class="ob-cap-row" data-ob-cell="payouts">
+            <div class="ob-cap-name">
+              <i class="hgi hgi-stroke hgi-save-money-dollar"></i>
+              <span>Payouts</span>
+            </div>
+            <p class="ob-cap-desc">
+              Internal payout processor handling user reward settlements with atomic transactions and double-entry ledger tracking.
+            </p>
+            <div class="ob-cap-meta">Atomic ledger · Audit trail</div>
+          </div>
+
+          <div class="ob-cap-row" data-ob-cell="notifications">
+            <div class="ob-cap-name">
+              <i class="hgi hgi-stroke hgi-notification-01"></i>
+              <span>Notifications</span>
+            </div>
+            <p class="ob-cap-desc">
+              Real-time notifications across push, webhooks, and in-app streams keeping DOTIX app users updated on activity.
+            </p>
+            <div class="ob-cap-meta">Push · Webhooks · In-app streams</div>
+          </div>
+
+          <div class="ob-cap-row" data-ob-cell="dashboard">
+            <div class="ob-cap-name">
+              <i class="hgi hgi-stroke hgi-dashboard-square-02"></i>
+              <span>Admin Dashboard</span>
+            </div>
+            <p class="ob-cap-desc">
+              Internal control plane for DOTIX teams to manage data, users, files, and monitor application health in real time.
+            </p>
+            <div class="ob-cap-meta">Unified console · Live telemetry</div>
           </div>
         </div>
-
       </div>
     </div>
   </section>
 
-  <!-- CTA Section -->
-  <section class="py-20 bg-primary text-white">
-    <div class="container text-center">
-      <h2 class="text-3xl lg:text-4xl font-bold leading-tight mb-6">Ready to Build Something Amazing
-      </h2>
-      <p class="sm:text-lg text-gray-300 mb-10 max-w-2xl mx-auto">
-        Experience the power of unified backend services designed for modern, self-contained applications.
-      </p>
-      <div class="flex flex-col sm:flex-row justify-center items-center gap-4">
-        <a href="https://dotix.io/?ref=omnibase" target="_blank" class="bg-zinc-100 text-primary px-8 py-4 rounded-lg font-semibold text-sm hover:bg-white transition-all duration-200 transform hover:scale-105">
-          Get Started with DOTIX
-        </a>
+  <!-- Section 2: DOTIX Internal Workloads (Clear Architectural Diagrams) -->
+  <section id="use-cases" class="ob-section-pad ob-surface-a ob-reveal">
+    <div class="container">
+      <div class="ob-section-head" style="margin-bottom:2.75rem;">
+        <h2 class="ob-section-title mb-3">Built for <em>DOTIX</em> applications</h2>
+        <p class="sm:text-lg leading-relaxed ob-section-sub">
+          How each core layer operates across our internal mobile and web workloads.
+        </p>
+      </div>
+
+      <div class="ob-usecases-grid">
+        <!-- 1. Payouts & Ledgers Diagram -->
+        <article class="ob-usecase-card">
+          <div class="ob-usecase-diagram" aria-hidden="true">
+            <svg viewBox="0 0 360 216" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="24" y="20" width="312" height="38" rx="6" class="ob-svg-node" />
+              <text x="38" y="43" class="ob-svg-label">Reward Event</text>
+              <text x="322" y="43" text-anchor="end" class="ob-svg-muted">App Trigger</text>
+
+              <line x1="180" y1="58" x2="180" y2="80" class="ob-svg-edge ob-svg-edge-flow" />
+              <path d="M176 75L180 80L184 75" class="ob-svg-edge" />
+
+              <rect x="24" y="82" width="144" height="50" rx="6" class="ob-svg-node" />
+              <text x="38" y="103" class="ob-svg-label">Debit Pool</text>
+              <text x="38" y="120" class="ob-svg-muted">Balance checked</text>
+
+              <line x1="168" y1="107" x2="192" y2="107" class="ob-svg-edge ob-svg-edge-flow" />
+
+              <rect x="192" y="82" width="144" height="50" rx="6" class="ob-svg-node" />
+              <text x="206" y="103" class="ob-svg-label">Credit Wallet</text>
+              <text x="206" y="120" class="ob-svg-muted">Atomic entry</text>
+
+              <line x1="180" y1="132" x2="180" y2="154" class="ob-svg-edge ob-svg-edge-flow" />
+              <path d="M176 149L180 154L184 149" class="ob-svg-edge" />
+
+              <rect x="24" y="156" width="312" height="38" rx="6" class="ob-svg-node ob-svg-node-accent" />
+              <circle cx="42" cy="175" r="3.5" class="ob-svg-dot" />
+              <text x="54" y="179" class="ob-svg-label">Settled &amp; Reconciled</text>
+              <text x="322" y="179" text-anchor="end" class="ob-svg-accent">Ledger OK</text>
+            </svg>
+          </div>
+          <h3 class="ob-usecase-title">Payouts &amp; Ledgers</h3>
+          <p class="ob-usecase-desc">
+            Atomic user reward settlements and double-entry ledger reconciliation across internal apps.
+          </p>
+        </article>
+
+        <!-- 2. Mobile & Web Sync Diagram -->
+        <article class="ob-usecase-card">
+          <div class="ob-usecase-diagram" aria-hidden="true">
+            <svg viewBox="0 0 360 216" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="20" y="34" width="112" height="52" rx="6" class="ob-svg-node" />
+              <text x="32" y="56" class="ob-svg-label">Mobile App</text>
+              <text x="32" y="73" class="ob-svg-muted">Offline queue</text>
+
+              <rect x="20" y="130" width="112" height="52" rx="6" class="ob-svg-node" />
+              <text x="32" y="152" class="ob-svg-label">Web Client</text>
+              <text x="32" y="169" class="ob-svg-muted">Local cache</text>
+
+              <path d="M132 60C156 60 156 96 178 96" class="ob-svg-edge ob-svg-edge-flow" />
+              <path d="M132 156C156 156 156 120 178 120" class="ob-svg-edge ob-svg-edge-flow" />
+
+              <rect x="178" y="34" width="162" height="148" rx="6" class="ob-svg-node ob-svg-node-accent" />
+              <circle cx="195" cy="56" r="3.5" class="ob-svg-dot" />
+              <text x="206" y="60" class="ob-svg-label">Omnibase Sync</text>
+              <line x1="178" y1="74" x2="340" y2="74" class="ob-svg-divider" />
+
+              <text x="194" y="98" class="ob-svg-muted">Passkey &amp; RBAC Auth</text>
+              <line x1="194" y1="112" x2="324" y2="112" class="ob-svg-divider" />
+              <text x="194" y="133" class="ob-svg-muted">Delta Conflict Merge</text>
+              <line x1="194" y1="147" x2="324" y2="147" class="ob-svg-divider" />
+              <text x="194" y="167" class="ob-svg-accent">Push Stream Active</text>
+            </svg>
+          </div>
+          <h3 class="ob-usecase-title">Mobile &amp; Web Sync</h3>
+          <p class="ob-usecase-desc">
+            Offline-first client writes that merge deltas cleanly with passkey auth and push updates.
+          </p>
+        </article>
+
+        <!-- 3. Admin Control Blueprint -->
+        <article class="ob-usecase-card">
+          <div class="ob-usecase-diagram" aria-hidden="true">
+            <svg viewBox="0 0 360 216" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="20" y="22" width="320" height="172" rx="6" class="ob-svg-node" />
+              <line x1="20" y1="54" x2="340" y2="54" class="ob-svg-divider" />
+              <text x="34" y="42" class="ob-svg-label">Admin Console</text>
+              <circle cx="282" cy="38" r="3" class="ob-svg-dot" />
+              <text x="326" y="42" text-anchor="end" class="ob-svg-accent">Active</text>
+
+              <line x1="104" y1="54" x2="104" y2="194" class="ob-svg-divider" />
+              <rect x="30" y="69" width="2.5" height="14" rx="1" class="ob-svg-dot" />
+              <text x="40" y="80" class="ob-svg-label">Overview</text>
+              <text x="40" y="108" class="ob-svg-muted">Users</text>
+              <text x="40" y="136" class="ob-svg-muted">Storage</text>
+              <text x="40" y="164" class="ob-svg-muted">Logs</text>
+
+              <rect x="120" y="68" width="204" height="32" rx="5" class="ob-svg-node-inner" />
+              <text x="132" y="88" class="ob-svg-label">Users &amp; Roles</text>
+              <text x="312" y="88" text-anchor="end" class="ob-svg-muted">RBAC</text>
+
+              <rect x="120" y="108" width="204" height="32" rx="5" class="ob-svg-node-inner" />
+              <text x="132" y="128" class="ob-svg-label">Media Delivery</text>
+              <text x="312" y="128" text-anchor="end" class="ob-svg-muted">WebP CDN</text>
+
+              <rect x="120" y="148" width="204" height="32" rx="5" class="ob-svg-node-inner" />
+              <text x="132" y="168" class="ob-svg-label">Node &amp; Queues</text>
+              <text x="312" y="168" text-anchor="end" class="ob-svg-accent">Healthy</text>
+            </svg>
+          </div>
+          <h3 class="ob-usecase-title">Admin Control</h3>
+          <p class="ob-usecase-desc">
+            One internal console for user permissions, media delivery, and server health.
+          </p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 3: Internal Engineering Workflow (Open 3-Stage Progression) -->
+  <section id="workflow" class="ob-section-pad ob-surface-b ob-reveal">
+    <div class="container">
+      <div class="ob-section-head" style="margin-bottom:3rem;">
+        <h2 class="ob-section-title mb-3">How DOTIX apps run on <em>Omnibase</em></h2>
+        <p class="sm:text-lg leading-relaxed ob-section-sub">
+          From single-host provisioning to internal client integration and live operations.
+        </p>
+      </div>
+
+      <div class="ob-workflow-steps">
+        <div class="ob-workflow-step">
+          <div class="ob-workflow-kicker">Step 1</div>
+          <h3 class="ob-workflow-title">Single-server provisioning</h3>
+          <p class="ob-workflow-desc">
+            Deploy Omnibase directly on DOTIX Linux infrastructure with automated TLS, Nginx routing, and encrypted local storage.
+          </p>
+        </div>
+
+        <div class="ob-workflow-step">
+          <div class="ob-workflow-kicker">Step 2</div>
+          <h3 class="ob-workflow-title">Internal client integration</h3>
+          <p class="ob-workflow-desc">
+            Connect Android, Flutter, React, Go, and Node.js apps through consistent private endpoints with zero external glue code.
+          </p>
+        </div>
+
+        <div class="ob-workflow-step">
+          <div class="ob-workflow-kicker">Step 3</div>
+          <h3 class="ob-workflow-title">Unified administration</h3>
+          <p class="ob-workflow-desc">
+            Manage database sync, user roles, payout ledgers, notifications, and optimized media from one internal control plane.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 4: Architecture Comparison -->
+  <section id="architecture" class="ob-section-pad ob-surface-a ob-reveal">
+    <div class="container">
+      <div class="ob-section-head">
+        <span class="ob-about-eyebrow">Internal Architecture</span>
+        <h2 class="ob-section-title mb-4">One self-contained <em>runtime</em> for DOTIX</h2>
+        <p class="sm:text-lg leading-relaxed ob-section-sub">
+          Consolidates DOTIX's core backend services onto a single internal node—eliminating fragmented tools and extra network hops.
+        </p>
+      </div>
+
+      <div class="ob-arch-table">
+        <div class="ob-arch-row ob-arch-row-head">
+          <div>Capability</div>
+          <div>Fragmented External Stack</div>
+          <div>Omnibase Internal Runtime</div>
+        </div>
+        <div class="ob-arch-row">
+          <div class="ob-arch-cap">Database &amp; Offline Sync</div>
+          <div class="ob-arch-legacy">Separate database cluster + custom sync layer</div>
+          <div class="ob-arch-omni">Built-in real-time engine with conflict resolution</div>
+        </div>
+        <div class="ob-arch-row">
+          <div class="ob-arch-cap">Authentication &amp; RBAC</div>
+          <div class="ob-arch-legacy">Third-party identity provider &amp; custom role sync</div>
+          <div class="ob-arch-omni">Native OAuth, passkeys &amp; role enforcement</div>
+        </div>
+        <div class="ob-arch-row">
+          <div class="ob-arch-cap">Media Storage &amp; Delivery</div>
+          <div class="ob-arch-legacy">External object buckets + manual image pipeline</div>
+          <div class="ob-arch-omni">Automatic asset optimization &amp; edge caching</div>
+        </div>
+        <div class="ob-arch-row">
+          <div class="ob-arch-cap">Payouts &amp; Ledger Audits</div>
+          <div class="ob-arch-legacy">Ad-hoc background workers &amp; reconciliation scripts</div>
+          <div class="ob-arch-omni">Atomic double-entry settlement ledger included</div>
+        </div>
+        <div class="ob-arch-row">
+          <div class="ob-arch-cap">Notifications &amp; Admin UI</div>
+          <div class="ob-arch-legacy">Standalone notification queues + bespoke internal tools</div>
+          <div class="ob-arch-omni">Unified push/webhook streams &amp; live admin console</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 5: Internal Overview FAQ -->
+  <section id="faq" class="ob-section-pad ob-surface-b ob-reveal">
+    <div class="container">
+      <div class="ob-faq-wrap">
+        <div class="ob-section-head" style="margin-bottom:0;">
+          <span class="ob-about-eyebrow">Internal Reference</span>
+          <h2 class="ob-section-title mb-4">Platform overview &amp; scope</h2>
+          <p class="ob-section-sub" style="font-size:0.95rem;line-height:1.65;">
+            Scope, deployment architecture, and runtime support across DOTIX Technologies' applications.
+          </p>
+        </div>
+
+        <div class="ob-faq-list">
+          <div class="ob-faq-item is-open" data-ob-faq>
+            <button type="button" class="ob-faq-btn">
+              <span>What is Omnibase?</span>
+              <span class="ob-faq-icon">+</span>
+            </button>
+            <div class="ob-faq-answer">
+              Omnibase is DOTIX Technologies' proprietary internal backend infrastructure powering database sync, authentication, file storage, payouts, notifications, and admin operations across our own self-contained applications.
+            </div>
+          </div>
+
+          <div class="ob-faq-item" data-ob-faq>
+            <button type="button" class="ob-faq-btn">
+              <span>Who can access or use Omnibase?</span>
+              <span class="ob-faq-icon">+</span>
+            </button>
+            <div class="ob-faq-answer">
+              Omnibase is built strictly for internal use by DOTIX Technologies Private Limited and its own applications—it is not offered for external licensing, public sign-up, or third-party use.
+            </div>
+          </div>
+
+          <div class="ob-faq-item" data-ob-faq>
+            <button type="button" class="ob-faq-btn">
+              <span>Why is Omnibase engineered for single-server deployments?</span>
+              <span class="ob-faq-icon">+</span>
+            </button>
+            <div class="ob-faq-answer">
+              Running Database, Authentication, File Storage, Payouts, Notifications, and the Admin Dashboard inside one self-contained node keeps DOTIX's internal applications fast, predictable, and easy to operate.
+            </div>
+          </div>
+
+          <div class="ob-faq-item" data-ob-faq>
+            <button type="button" class="ob-faq-btn">
+              <span>Which frameworks and stacks does Omnibase support internally?</span>
+              <span class="ob-faq-icon">+</span>
+            </button>
+            <div class="ob-faq-answer">
+              It integrates across DOTIX's Android, Kotlin, Flutter, Dart, React, JavaScript, Node.js, Express, Go, PHP, MySQL, and Nginx environments.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Closing DOTIX Band -->
+  <section class="ob-cta-section ob-surface-a ob-reveal">
+    <div class="container">
+      <div class="ob-cta-band">
+        <div>
+          <h2 class="ob-section-title ob-cta-title">
+            Powered by <em>DOTIX Technologies</em>
+          </h2>
+          <p class="ob-cta-desc">
+            Proprietary unified backend infrastructure engineered exclusively for DOTIX's self-contained mobile and web applications.
+          </p>
+        </div>
+
+        <div class="ob-cta-actions">
+          <a href="https://dotix.io/?ref=omnibase" target="_blank" class="ob-btn-emerald ob-btn-emerald-lg">
+            Visit DOTIX Technologies
+          </a>
+          <a href="/contact-us" class="ob-btn-dark ob-btn-dark-lg">
+            Contact Us
+          </a>
+        </div>
       </div>
     </div>
   </section>
 
   <!-- Footer -->
-  <footer class="bg-light-gray border-t border-gray-200 py-12">
+  <footer class="ob-footer">
     <div class="container">
-      <div class="flex items-start justify-between flex-col md:flex-row gap-8">
-        <div class="">
-          <a href="/" class="flex-shrink-0 flex items-center gap-x-1">
-            <img src="./public/images/logo.svg" alt="logo icon" class="w-6 shrink-0">
-            <p class="text-2xl text-primary"><span class="font-bold">Omni</span>Base</p>
+      <div class="ob-footer-grid">
+        <div class="ob-footer-brand">
+          <a href="/" class="inline-flex items-center gap-x-2">
+            <img src="./public/images/logo.svg" alt="logo icon" class="w-6 shrink-0 ob-logo-img">
+            <p class="ob-brand-wordmark" style="font-size:1.4rem;"><strong>Omni</strong>Base</p>
           </a>
-          <p class="text-secondary my-4 max-w-md">
-            Unified Backend as a Service platform exclusively developed by DOTIX Technologies Private Limited for building powerful, self-contained applications.
+          <p class="ob-footer-desc">
+            Internal unified Backend as a Service developed and operated by DOTIX Technologies Private Limited for self-contained applications.
           </p>
         </div>
-        <div class="w-full md:w-max flex items-start justify-between md:justify-start gap-x-10">
-          <div>
-            <h4 class="font-semibold text-primary mb-4">Company</h4>
-            <ul class="space-y-2">
-              <li><a href="https://dotix.io/?ref=omnibase" target="_blank" class="nav_link">DOTIX Technologies</a></li>
-              <li><a href="/#about" class="nav_link">About Omnibase</a></li>
-              <li><a href="/#features" class="nav_link">Features</a></li>
-              <li><a href="/contact-us" class="nav_link">Contact Us</a></li>
-            </ul>
-          </div>
 
-          <div>
-            <h4 class="font-semibold text-primary mb-4">Legal</h4>
-            <ul class="space-y-2">
-              <li><a href="/privacy-policy" class="nav_link">Privacy Policy</a></li>
-              <li><a href="/terms-and-conditions" class="nav_link">Terms & Conditions</a></li>
-            </ul>
-          </div>
+        <div class="ob-footer-col">
+          <h4 class="ob-footer-heading">Platform</h4>
+          <ul class="ob-footer-links">
+            <li><a href="/#features" class="ob-nav-link">Capabilities</a></li>
+            <li><a href="/#use-cases" class="ob-nav-link">Workloads</a></li>
+            <li><a href="/#workflow" class="ob-nav-link">Workflow</a></li>
+            <li><a href="/#architecture" class="ob-nav-link">Architecture</a></li>
+          </ul>
+        </div>
+
+        <div class="ob-footer-col">
+          <h4 class="ob-footer-heading">Services</h4>
+          <ul class="ob-footer-links">
+            <li><a href="/#features" class="ob-nav-link">Database</a></li>
+            <li><a href="/#features" class="ob-nav-link">Authentication</a></li>
+            <li><a href="/#features" class="ob-nav-link">File Storage</a></li>
+            <li><a href="/#faq" class="ob-nav-link">Platform FAQ</a></li>
+          </ul>
+        </div>
+
+        <div class="ob-footer-col">
+          <h4 class="ob-footer-heading">DOTIX</h4>
+          <ul class="ob-footer-links">
+            <li><a href="https://dotix.io/?ref=omnibase" target="_blank" class="ob-nav-link">DOTIX Technologies</a></li>
+            <li><a href="/contact-us" class="ob-nav-link">Contact Us</a></li>
+            <li><a href="/privacy-policy" class="ob-nav-link">Privacy Policy</a></li>
+            <li><a href="/terms-and-conditions" class="ob-nav-link">Terms &amp; Conditions</a></li>
+          </ul>
         </div>
       </div>
-      <div class="border-t border-gray-200 mt-12 pt-8 text-center">
-        <p class="text-secondary text-sm">
-          © 2025 Omnibase by DOTIX Technologies Private Limited. All rights reserved.
-        </p>
+
+      <div class="ob-footer-bottom">
+        <p class="ob-footer-copy">© 2025 DOTIX Technologies Private Limited. All rights reserved.</p>
+        <p class="ob-footer-copy">Omnibase · Internal Backend Platform</p>
       </div>
     </div>
   </footer>
+
+  <script src="./public/omnibase-motion.js?v=23" defer></script>
 </body>
 
 </html>
